@@ -23,14 +23,17 @@ const getHumanChoice = () => {
       humanChoice = humanChoice.toLowerCase();
 
       if (computerChoice === humanChoice) {
+        console.log('You tie in this round')
         return 'tie';
       } else if (
         (computerChoice === "rock" && humanChoice === "paper") ||
         (computerChoice === "paper" && humanChoice === "scissors") ||
         (computerChoice === "scissors" && humanChoice === "rock")
       ) {
+        "You take this round"
         return 'human'
       } else {
+        console.log('You loose this round')
         return 'computer'
       }
 
@@ -46,12 +49,19 @@ const score = playRound(humanSelection, computerSelection);
 
 if (score == 'human'){
  humanScore++
-} else {
+} else if (score == 'computer'){
   computerScore++
-}
+} 
 
 
     }
 
-   return  computerScore > humanScore ? "Computer wins " : "You win"
+
+   if(computerScore > humanScore){
+    return "Computer wins "
+   } else if (computerScore < humanScore){
+    return "You win"
+   } else {
+    return "It's a tie"
+   }
 }
