@@ -1,9 +1,8 @@
 const prompt = require("prompt-sync")();
 
 
-
-
-const getComputerChoice = () => {
+const playGame = () => {
+  const getComputerChoice = () => {
   const choices = ["rock", "paper", "scissors"];
   return choices[Math.floor(Math.random() * 3)];
 };
@@ -13,37 +12,46 @@ const getHumanChoice = () => {
 };
 
 
-const humanSelection = getHumanChoice();
-const computerSelection = getComputerChoice();
 
-playRound(humanSelection, computerSelection);
 
-const playGame = () => {
 
     let humanScore = 0;
     let computerScore = 0;
 
-const playRound = (humanChoice, computerChoice) => {
-  humanChoice = humanChoice.toLowerCase();
+    const playRound = (humanChoice, computerChoice) => {
 
-  if (computerChoice === humanChoice) {
-    console.log(`It's a tie! You both chose ${computerChoice}`);
-  } else if (
-    (computerChoice === "rock" && humanChoice === "paper") ||
-    (computerChoice === "paper" && humanChoice === "scissors") ||
-    (computerChoice === "scissors" && humanChoice === "rock")
-  ) {
-    humanScore++;
+      humanChoice = humanChoice.toLowerCase();
+
+      if (computerChoice === humanChoice) {
+        return 'tie';
+      } else if (
+        (computerChoice === "rock" && humanChoice === "paper") ||
+        (computerChoice === "paper" && humanChoice === "scissors") ||
+        (computerChoice === "scissors" && humanChoice === "rock")
+      ) {
+        return 'human'
+      } else {
+        return 'computer'
+      }
+
+    };
+
     
-    console.log(`You win! ${humanChoice} beats ${computerChoice}`);
-  } else {
-    computerScore++;
-    console.log(`You lose! ${computerChoice} beats ${humanChoice}`);
-  }
 
-  console.log(`Scores => You: ${humanScore}, Computer: ${computerScore}`);
-};
+    for (let i = 0; i <= 5; i++){
+const humanSelection = getHumanChoice();
+const computerSelection = getComputerChoice();
 
+const score = playRound(humanSelection, computerSelection);
 
+if (score == 'human'){
+ humanScore++
+} else {
+  computerScore++
 }
-            
+
+
+    }
+
+   return  computerScore > humanScore ? "Computer wins " : "You win"
+}
