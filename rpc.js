@@ -23,77 +23,58 @@ let computerScore = 0;
 
 //playround function
 const playRound = (humanChoice, computerChoice) => {
-
   humanChoice = humanChoice.toLowerCase();
 
   if (computerChoice === humanChoice) {
-    console.log('You tie in this round')
-    return 'tie';
+    messageDisplay.textContent = "It's a tie for this round!";
+    return "tie";
   } else if (
     (computerChoice === "rock" && humanChoice === "paper") ||
     (computerChoice === "paper" && humanChoice === "scissors") ||
     (computerChoice === "scissors" && humanChoice === "rock")
   ) {
-    console.log("You take this round")
-    return 'human'
+    messageDisplay.textContent = `You win this round! ${humanChoice} beats ${computerChoice}.`;
+    return "human";
   } else {
-    console.log('You loose this round')
-    return 'computer'
+    messageDisplay.textContent = `You lose this round! ${computerChoice} beats ${humanChoice}.`;
+    return "computer";
+  }
+};
+
+
+// New function to handle the game logic for each click
+const playAndDisplay = (humanSelection) => {
+  let computerChoice = getComputerChoice();
+  const result = playRound(humanSelection, computerChoice);
+
+  if (result === "human") {
+    humanScore++;
+  } else if (result === "computer") {
+    computerScore++;
   }
 
+  hmnScore.textContent = humanScore;
+  cmpScore.textContent = computerScore;
+
+  // Check for a winner 
+  if (humanScore >= 5) {
+    messageDisplay.textContent = "Congratulations, you win the game!";
+    disableButtons(); 
+  } else if (computerScore >= 5) {
+    messageDisplay.textContent = "The computer wins the game!";
+    disableButtons();
+  }
+};
+
+// New function to disable the buttons once the game is over
+const disableButtons = () => {
+  rockBtn.disabled = true;
+  paperBtn.disabled = true;
+  scissorBtn.disabled = true;
 };
 
     
-// Rock 
-
-rockBtn.addEventListener('click', ()=>{
-  
-  let computerChoice = getComputerChoice()
-  const score = playRound("rock", computerChoice);
-  if (score == 'human'){
-      humanScore++
-    } else if (score == 'computer'){
-      computerScore++
-  } 
-  
-hmnScore.textContent = humanScore
-cmpScore.textContent = computerScore
-
-})
-
-//Paper
-
-paperBtn.addEventListener('click', ()=>{
-
-  let computerChoice = getComputerChoice()
-  const score = playRound("paper", computerChoice);
-  if (score == 'human'){
-      humanScore++
-    } else if (score == 'computer'){
-      computerScore++
-  } 
-  
-hmnScore.textContent = humanScore
-cmpScore.textContent = computerScore
-
-})
-
-
-//Scissor
-
-scissorBtn.addEventListener('click', ()=>{
-
-
-   let computerChoice = getComputerChoice()
-  const score = playRound("scissors", computerChoice);
-  if (score == 'human'){
-      humanScore++
-    } else if (score == 'computer'){
-      computerScore++
-  } 
-  
-hmnScore.textContent = humanScore
-cmpScore.textContent = computerScore 
-})
-
-
+// Event listeners 
+rockBtn.addEventListener("click", () => playAndDisplay("rock"));
+paperBtn.addEventListener("click", () => playAndDisplay("paper"));
+scissorBtn.addEventListener("click", () => playAndDisplay("scissors"));
