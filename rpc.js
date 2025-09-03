@@ -1,69 +1,99 @@
-const prompt = require("prompt-sync")();
+//doucuments
+let rockBtn = document.getElementById("rock")
+let paperBtn = document.getElementById("paper")
+let scissorBtn = document.getElementById("scissor")
+
+let hmnScore = document.getElementById("hmnScore")
+let cmpScore = document.getElementById("cmpScore")
+let messageDisplay = document.getElementById("message")
 
 
-const playGame = () => {
+//get choices
   const getComputerChoice = () => {
   const choices = ["rock", "paper", "scissors"];
   return choices[Math.floor(Math.random() * 3)];
 };
 
-const getHumanChoice = () => {
-  return prompt("Select 'rock', 'paper', or 'scissors'");
+
+//initials
+let humanScore = 0;
+let computerScore = 0;
+
+
+
+//playround function
+const playRound = (humanChoice, computerChoice) => {
+
+  humanChoice = humanChoice.toLowerCase();
+
+  if (computerChoice === humanChoice) {
+    console.log('You tie in this round')
+    return 'tie';
+  } else if (
+    (computerChoice === "rock" && humanChoice === "paper") ||
+    (computerChoice === "paper" && humanChoice === "scissors") ||
+    (computerChoice === "scissors" && humanChoice === "rock")
+  ) {
+    console.log("You take this round")
+    return 'human'
+  } else {
+    console.log('You loose this round')
+    return 'computer'
+  }
+
 };
 
-
-
-
-
-    let humanScore = 0;
-    let computerScore = 0;
-
-    const playRound = (humanChoice, computerChoice) => {
-
-      humanChoice = humanChoice.toLowerCase();
-
-      if (computerChoice === humanChoice) {
-        console.log('You tie in this round')
-        return 'tie';
-      } else if (
-        (computerChoice === "rock" && humanChoice === "paper") ||
-        (computerChoice === "paper" && humanChoice === "scissors") ||
-        (computerChoice === "scissors" && humanChoice === "rock")
-      ) {
-        "You take this round"
-        return 'human'
-      } else {
-        console.log('You loose this round')
-        return 'computer'
-      }
-
-    };
-
     
+// Rock 
 
-    for (let i = 0; i <= 5; i++){
-const humanSelection = getHumanChoice();
-const computerSelection = getComputerChoice();
+rockBtn.addEventListener('click', ()=>{
+  
+  let computerChoice = getComputerChoice()
+  const score = playRound("rock", computerChoice);
+  if (score == 'human'){
+      humanScore++
+    } else if (score == 'computer'){
+      computerScore++
+  } 
+  
+hmnScore.textContent = humanScore
+cmpScore.textContent = computerScore
 
-const score = playRound(humanSelection, computerSelection);
+})
 
-if (score == 'human'){
- humanScore++
-} else if (score == 'computer'){
-  computerScore++
-} 
+//Paper
+
+paperBtn.addEventListener('click', ()=>{
+
+  let computerChoice = getComputerChoice()
+  const score = playRound("paper", computerChoice);
+  if (score == 'human'){
+      humanScore++
+    } else if (score == 'computer'){
+      computerScore++
+  } 
+  
+hmnScore.textContent = humanScore
+cmpScore.textContent = computerScore
+
+})
 
 
-    }
+//Scissor
+
+scissorBtn.addEventListener('click', ()=>{
 
 
-   if(computerScore > humanScore){
-    return "Computer wins "
-   } else if (computerScore < humanScore){
-    return "You win"
-   } else {
-    return "It's a tie"
-   }
-}
+   let computerChoice = getComputerChoice()
+  const score = playRound("scissors", computerChoice);
+  if (score == 'human'){
+      humanScore++
+    } else if (score == 'computer'){
+      computerScore++
+  } 
+  
+hmnScore.textContent = humanScore
+cmpScore.textContent = computerScore 
+})
 
-playGame()
+

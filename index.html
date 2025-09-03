@@ -3,13 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="rpc.css">
     <title>Document</title>
 </head>
 <body>
-<div class="scores">
-    <div class="hmn">YourScore: <div class="hmnScore"></div></div>
-    <div class="cmp">Computer Score: <div class="cmpScore"></div></div>
-</div>
+    <section id="score">
+        <div class="scores">
+        <div class="hmn"><div class="txt">YourScore: </div><div class="hmnScore"></div></div>
+        <div class="cmp"><div class="txt">Computer Score: </div><div class="cmpScore"></div></div>
+        </div>
+    </section>
+
+    <section id="play">
+        <button id="rock">Rock</button>
+        <button id="paper">Paper</button>
+        <button id="scissor">Scissor</button>
+
+    </section>
+
  <script src="rpc.js"></script>   
 </body>
 </html>

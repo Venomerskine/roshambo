@@ -1,0 +1,92 @@
+*{
+    padding: 0;
+    margin: 0;
+}
+body{
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    background-color: #b9c6ce;
+    gap: 90px;
+}
+
+
+#score {
+    background-color: #fff;
+    display: flex;
+    margin: auto;
+    margin-top: 40px;
+    width: 60%;
+    border-radius: 9px;
+    padding: 9px;
+    box-shadow: 5px 5px 0 rgb(118, 162, 197);
+}
+.hmnScore, .cmpScore{
+    background-color: #ace3ec;
+    width: 200px;
+    border-radius: 6px;
+}
+.txt{
+    background-color: #c7c5c5;
+    border-radius: 9px;
+    padding: 4px;
+}
+
+.hmn, .cmp{
+    font-size: 25px;
+    padding: 5px;
+    display: flex;
+    flex-direction: row;
+    padding: 2px;
+    gap: 4px;
+}
+
+
+
+#play{
+    background-color: #b2e7eb;
+    width: 60%;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    gap: 20px;
+    justify-content: center;
+    padding: 20px;
+    border-radius: 9px;
+}
+
+button{
+    padding: 10px 20px 10px 20px;
+    border-radius: 9px;
+    font-size: 20px;
+    font-weight: 600;
+    width: 120px;
+}
+button#rock:hover, button#paper:hover, button#scissor:hover{
+    cursor: pointer;
+    transition: all ease-in-out .2s;
+     background-color: transparent;
+     color: #473503;
+    
+}
+
+#rock{
+    background-color: #473503;
+    color: #b2e7eb;
+    border: 3px solid #473503;
+}
+
+#paper{
+    background-color:  #110770;
+     color: #b2e7eb;
+    border: 3px solid #110770;
+}
+
+#scissor{
+    /* background-color: #32395a;
+    color: #ace3ec; */
+    background-color: #32395a;
+    color: #b2e7eb;
+    border: 3px solid #32395a;
+}
